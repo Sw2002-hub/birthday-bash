@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Bash | For You</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">🎂 Birthday Bash</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#music">Music</a></li>
+            <li><a href="#game">Game</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Happy Birthday, Mumma! 💖</h1>
+            <p>Let's celebrate this special day together!</p>
+
+            <!-- <img src="images/img.jpeg" alt="A photo of us" class="birthday-photo"> -->
+
+            <img src="https://preview.redd.it/birthday-cake-for-my-mom-pretty-happy-with-it-v0-p3hoxlj50wl81.jpg?width=640&crop=smart&auto=webp&s=a1a1bbfc4693f7c78852870ac624ccd6d63f0a4c"
+                 alt="Birthday Cake" class="cake-img">
+
+            <button onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+                Start the Celebration
+            </button>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>📸 Memory Gallery</h2>
+        <div class="gallery-grid">
+            <div class="photo-card"><img src="images/img.jpeg" alt="Memory 1"></div>
+            <div class="photo-card"><img src="images/img1.jpeg" alt="Memory 2"></div>
+            <div class="photo-card"><img src="images/img2.jpeg" alt="Memory 3"></div>
+            <div class="photo-card"><img src="images/img4.jpeg" alt="Memory 4"></div>
+            <div class="photo-card"><img src="images/img5.jpeg" alt="Memory 5"></div>
+            <div class="photo-card"><img src="images/img6.jpeg" alt="Memory 6"></div>
+            <div class="photo-card"><img src="images/img7.jpeg" alt="Memory 7"></div>
+            <div class="photo-card"><img src="images/img8.jpeg" alt="Memory 8"></div>
+        </div>
+    </section>
+
+    <section id="music">
+        <h2>🎵 Birthday Playlist</h2>
+        <div class="music-player">
+            <p>Playing: <strong>Love u Mumma</strong></p>
+            <audio controls>
+                <source src="music/Aisa Kyun Maa (Neerja)-(Mr-Jat.in).mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </section>
+
+    <section id="game" class="game-section">
+    <h2>🎉 Birthday Surprise</h2>
+    <p>Complete the puzzle to unlock a special message 💖</p>
+
+    <div id="puzzle"></div>
+    <div class="puzzle-wrapper">
+    <div id="puzzle"></div>
+</div>
+
+
+    <p id="moves">Moves: 0</p>
+    <button onclick="startGame()">New Game</button>
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>

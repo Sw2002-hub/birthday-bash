@@ -1,0 +1,265 @@
+:root {
+    --primary-pink: #ff85a2;
+    --dark-purple: #4b2c5e;
+    --soft-pink: #fde2e4;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--soft-pink);
+    color: var(--dark-purple);
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 50px;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-pink);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--dark-purple);
+    font-weight: bold;
+}
+
+/* Sections animation base */
+section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Hero */
+.hero {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+
+    background:
+        linear-gradient(
+            rgba(251,194,235,0.7),
+            rgba(166,193,238,0.7)
+        ),
+        url("images/img8.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.hero-content {
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+/* Image + Button group */
+.hero-media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Images */
+.birthday-photo {
+    width: 300px;
+    border-radius: 15px;
+    border: 5px solid white;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.birthday-photo:hover {
+    transform: scale(1.05);
+}
+
+.cake-img {
+    width: 240px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+/* Button */
+button {
+    padding: 12px 25px;
+    background-color: var(--primary-pink);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(255,133,162,0.5);
+}
+
+/* Gallery */
+#gallery, #music, #game {
+    padding: 100px 50px;
+    text-align: center;
+}
+
+.gallery-grid {
+     display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 photos per row */
+    gap: 25px;
+    margin-top: 40px;
+    padding: 0 40px;
+}
+
+.photo-card {
+    width: 100%;
+    height: 300px;             /* SAME height for all */
+    overflow: hidden;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.photo-card img {
+     width: 100%;
+    height: 100%;
+    object-fit: cover;         /* KEY PROPERTY */
+    transition: transform 0.4s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.08);
+}
+
+
+
+/* Music */
+.music-player {
+    margin-top: 30px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    display: inline-block;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.puzzle-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#puzzle {
+    width: 300px;
+    height: 300px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: #fff;
+    padding: 6px;
+    border-radius: 12px;
+}
+
+.puzzle-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px 0;
+}
+
+.game-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#puzzle {
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    background: #fff;
+}
+
+
+.tile {
+    width: 100%;
+    height: 100%;
+    background-image: url("images/img8.jpeg");
+    background-size: cover;          /* ❌ remove this */
+    background-size: 300px 300px;    /* ✅ MUST MATCH puzzle size */
+    background-repeat: no-repeat;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tile.empty {
+    background: none;
+    cursor: default;
+}
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .birthday-photo {
+        width: 220px;
+    }
+
+    .cake-img {
+        width: 200px;
+    }
+
+     #puzzle {
+        width: 240px;
+        height: 240px;
+    }
+    .tile {
+        background-size: 240px 240px;
+    }
+}
